@@ -1,0 +1,22 @@
+在config.toml里填写自己的l2地址和交易api私钥
+
+上传
+ paradex_rust_bot（Linux 可执行文件）
+ config.toml
+这两个文件到aws
+
+
+在aws里
+
+#给文件添加可执行权限(每个新文件只用授权一次）
+chmod +x ./paradex_rust_bot
+
+#运行程序
+./paradex_rust_bot
+
+
+（如果不在根目录，根据实际调整目录）
+
+运行后输入想要执行的循环次数，回车执行
+
+（可以根据需求修改config.toml里的交易参数，修改参数后需要保存关闭config.toml文件，如果程序在运行中，需要Ctrl+C关闭程序，重新运行程序，参数才会生效）

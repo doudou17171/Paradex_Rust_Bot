@@ -1,0 +1,60 @@
+﻿# 交易所 REST API 地址。
+# 实盘请用 prod；
+base_url = "https://api.prod.paradex.trade/v1"
+
+# 你的 Paradex 账户 L2 地址（钱包地址）。
+# 必须以 0x 开头；填错会导致鉴权失败、无法下单。
+wallet_address = "yourwallet_address"
+
+# 你的 API 交易私钥（仅用于签名下单），绝对不要泄露给他人。
+# 必须以 0x 开头；建议只给这个策略用一个专用账户/权限。
+private_key = "yourprivate_key"
+
+# 下单币种，程序会自动拼接市场名为：{coin}-USD-PERP。
+# 例如 BTC -> BTC-USD-PERP，ETH -> ETH-USD-PERP。
+coin = "BTC"
+
+# 每次下单数量（字符串格式，避免小数精度问题）。
+# 例如 BTC 常见是 0.001；请按你的资金和风控设置。
+order_quantity = "0.00016"
+
+# 允许的最大点差（百分比，单位是 %）。
+# 例如 0.01 表示 0.01%，点差大于这个值就跳过该轮，不开仓。
+spread_threshold_pct = 0.005
+
+# 深度安全系数：买一/卖一挂单量都必须 >= (这个系数 * 下单量)。
+# 例如 2.0 表示盘口至少要有你下单量的 2 倍深度，避免冲击太大。
+depth_to_order_quantity_ratio = 2
+
+# 多空偏向阈值：大边深度要比小边深度大多少倍，才允许开仓。
+# 例如 1.3 表示一边至少比另一边大 30% 才判定方向，过滤噪音。
+big_side_depth_to_small_side_ratio = 1.3
+
+# 开仓单与平仓单之间等待时间（毫秒）。
+# 数值越小越“秒开秒平”；太小可能在波动时增加滑点和失败率。
+open_to_close_delay_ms = 50
+
+# 每轮循环间隔（毫秒）。
+# 一轮=开仓+平仓+仓位归零检查；该值控制下一轮多久开始。
+loop_interval_ms = 100
+
+# JWT 鉴权 token 刷新间隔（分钟）。
+# 建议 3~5 分钟；太长可能 token 过期，太短会增加鉴权请求。
+token_refresh_interval_minutes = 4
+
+# WS 行情“新鲜度”上限（毫秒）。
+# 若最新 BBO 超过这个时长未更新，就认为行情过期并跳过本轮。
+ws_bbo_max_age_ms = 1000
+
+# WS 启动时等待“订阅成功”的超时时间（秒）。
+# 超时说明网络或市场订阅有问题，程序会报错退出。
+ws_subscribe_timeout_secs = 8
+
+# 日志目录名；每次启动会自动创建一个新日志文件。
+# 建议保留默认值，方便排查交易问题。
+log_dir = "log"
+
+# 仓位归零阈值 epsilon（可选）。
+# 为空字符串 "" 时：程序自动用该市场最小下单步长(order_size_increment)/2。
+# 你也可以手动填一个小数（如 "0.0005"），用于“abs(position) < epsilon”判断。
+position_epsilon_override = ""

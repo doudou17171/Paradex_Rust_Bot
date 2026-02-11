@@ -1,0 +1,20 @@
+﻿[package]
+name = "paradex_rust_bot"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rust_decimal = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+starknet-core = "0.16.0"
+starknet-signers = "0.14.0"
+toml = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync"] }
+tokio-tungstenite = { version = "0.26", default-features = false, features = ["rustls-tls-webpki-roots", "connect"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+unicode-width = "0.2"

@@ -1,0 +1,5 @@
+在config.toml里填写自己的l2地址和交易api私钥
+双击paradex_rust_bot.exe运行
+打开后输入想要执行的循环次数，回车执行
+
+（可以根据需求修改config.toml里的交易参数，修改参数后需要保存关闭config.toml文件，并关闭程序窗口重新打开程序，参数才会生效）
